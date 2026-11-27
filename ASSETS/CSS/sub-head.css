@@ -1,0 +1,119 @@
+/* =========================================
+Platform Sub-Header / Filter Bar (sub-head.php)
+========================================= */
+
+.platform-sub-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.platform-sub-header .container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.sub-filter-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox এ স্ক্রলবার হাইড করবে */
+}
+
+.sub-filter-nav::-webkit-scrollbar {
+    display: none; /* Chrome/Safari তে স্ক্রলবার হাইড করবে */
+}
+
+.sub-filter-nav li {
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.sub-filter-nav .filter-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #4b5563;
+    background-color: #f3f4f6;
+    border: 1px solid transparent;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.sub-filter-nav .filter-link:hover {
+    background-color: #e5e7eb;
+    color: #111827;
+}
+
+/* Active State (বর্তমান সিলেক্ট করা ক্যাটাগরি বা All) */
+.sub-filter-nav .filter-link.active {
+    background-color: #2563eb; /* আপনার থিমের মেইন ব্র্যান্ড কালার দিতে পারেন */
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}
+
+/* =========================================
+Dark Mode Support (যদি আপনার থিমে dark-mode ক্লাস বা data-theme থাকে)
+========================================= */
+body.dark-mode .platform-sub-header,
+[data-theme="dark"] .platform-sub-header {
+    background-color: #111827;
+    border-bottom-color: #1f2937;
+}
+
+body.dark-mode .sub-filter-nav .filter-link,
+[data-theme="dark"] .sub-filter-nav .filter-link {
+    background-color: #1f2937;
+    color: #d1d5db;
+}
+
+body.dark-mode .sub-filter-nav .filter-link:hover,
+[data-theme="dark"] .sub-filter-nav .filter-link:hover {
+    background-color: #374151;
+    color: #ffffff;
+}
+
+body.dark-mode .sub-filter-nav .filter-link.active,
+[data-theme="dark"] .sub-filter-nav .filter-link.active {
+    background-color: #3b82f6;
+    color: #ffffff;
+}
+
+/* =========================================
+Responsive Adjustments
+========================================= */
+
+@media (max-width: 768px) {
+    .platform-sub-header {
+        padding: 8px 0;
+    }
+
+    .sub-filter-nav {
+        gap: 8px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .sub-filter-nav .filter-link {
+        padding: 5px 14px;
+        font-size: 13px;
+    }
+}

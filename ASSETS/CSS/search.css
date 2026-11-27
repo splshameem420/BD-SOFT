@@ -1,0 +1,209 @@
+
+.search-results-page {
+    padding: 30px 0 60px;
+    background-color: #f8fafc;
+    min-height: 70vh;
+}
+
+.search-header-box {
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 15px;
+}
+
+.search-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 5px 0;
+}
+
+.search-title .highlight {
+    color: #2563eb;
+}
+
+.search-count {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+/* অ্যাপস গ্রিড লেআউট */
+.apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.app-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+}
+
+.app-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    border-color: #cbd5e1;
+    transform: translateY(-2px);
+}
+
+.app-card-link {
+    display: flex;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.app-icon-wrap {
+    flex-shrink: 0;
+}
+
+.app-icon, .app-icon-placeholder {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    object-fit: cover;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 20px;
+}
+
+.app-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.app-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0 0 4px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-meta {
+    display: flex;
+    gap: 8px;
+    font-size: 11px;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+.app-version {
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.app-excerpt {
+    font-size: 12px;
+    color: #64748b;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.app-action {
+    margin-top: 12px;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.download-btn-sm {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+
+.download-btn-sm:hover {
+    background-color: #1d4ed8;
+}
+
+/* নো রেজাল্ট সেকশন */
+.no-search-results {
+    text-align: center;
+    padding: 60px 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.no-results-icon {
+    font-size: 48px;
+    color: #94a3b8;
+    margin-bottom: 15px;
+}
+
+.no-search-results h2 {
+    font-size: 20px;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.no-search-results p {
+    color: #64748b;
+    font-size: 14px;
+    max-width: 400px;
+    margin: 0 auto 20px;
+}
+
+.back-home-btn {
+    display: inline-block;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.back-home-btn:hover {
+    background: #1e293b;
+}
+
+/* পেজিনেশন ডিজাইন */
+.site-pagination {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.site-pagination .page-numbers {
+    padding: 8px 14px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    border-radius: 6px;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.site-pagination .page-numbers.current {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
