@@ -1,11 +1,11 @@
 <?php
 /**
  * The front page template file
- * 
+ *
  * @package BD_Soft
  */
 
-get_header(); 
+get_header();
 ?>
 
 <main class="homepage-wrapper">
@@ -31,7 +31,6 @@ get_header();
 
     <div class="container home-sections-container">
 
-        <!-- ২. লেটেস্ট আপডেটস (Latest Releases) -->
         <section class="home-category-block">
             <div class="section-header">
                 <h2 class="section-heading"><i class="fa-solid fa-bolt text-blue"></i> Latest Releases</h2>
@@ -40,15 +39,18 @@ get_header();
 
             <div class="apps-grid">
                 <?php
-                $latest_query = new WP_Query( array(
-                    'post_type'      => 'post',
-                    'posts_per_page' => 10,
-                    'orderby'        => 'date',
-                    'order'          => 'DESC',
+                global $post;
+
+                $latest_posts = get_posts( array(
+                    'post_type'   => 'post',
+                    'numberposts' => 8,
+                    'orderby'     => 'date',
+                    'order'       => 'DESC',
                 ) );
 
-                if ( $latest_query->have_posts() ) :
-                    while ( $latest_query->have_posts() ) : $latest_query->the_post();
+                if ( $latest_posts ) :
+                    foreach ( $latest_posts as $post ) :
+                        setup_postdata( $post );
                         $app_version = get_post_meta( get_the_ID(), 'app_version', true );
                         $app_size    = get_post_meta( get_the_ID(), 'app_size', true );
                         ?>
@@ -80,20 +82,18 @@ get_header();
                             </div>
                         </div>
                         <?php
-                    endwhile;
+                    endforeach;
                     wp_reset_postdata();
                 endif;
                 ?>
             </div>
         </section>
 
-        <!-- ৩. প্ল্যাটফর্ম ভিত্তিক ডাইনামিক সেকশন (Windows & Android) -->
         <?php
         if ( function_exists( 'bdsoft_render_homepage_menu_sections' ) ) {
-            bdsoft_render_homepage_menu_sections( 4 );
+            bdsoft_render_homepage_menu_sections();
         }
         ?>
-
     </div>
 </main>
 

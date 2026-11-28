@@ -9,31 +9,26 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-/**
- * ১. ড্যাশবোর্ডের বাম পাশের মেইন মেনুতে "Home Sections" যোগ করা
- */
+// Menu Settings
 function bdsoft_add_home_sections_admin_menu() {
     add_menu_page(
-        'Homepage Sections',           // পেজ টাইটেল
-        'Home Sections',               // ড্যাশবোর্ড মেনুর নাম
-        'manage_options',              // অ্যাডমিন পারমিশন
-        'bdsoft-home-sections',        // মেনু স্লাগ
-        'bdsoft_home_sections_admin_page', // পেজ রেন্ডার ফাংশন
-        'dashicons-layout',            // ড্যাশবোর্ড আইকন
-        25                             // পজিশন (Comments-এর নিচে)
+        'Homepage Sections',
+        'Home Sections',
+        'manage_options',
+        'bdsoft-home-sections',
+        'bdsoft_home_sections_admin_page',
+        'dashicons-layout',
+        25 
     );
 }
 add_action( 'admin_menu', 'bdsoft_add_home_sections_admin_menu' );
 
-/**
- * ২. ড্যাশবোর্ড সেটিংস পেজের HTML ও সেভ লজিক
- */
+// Dashboard Setting
 function bdsoft_home_sections_admin_page() {
     if ( ! current_user_can( 'manage_options' ) ) {
         return;
     }
 
-    // ফর্ম সাবমিট হলে ডেটা সেভ করা
     if ( isset( $_POST['bdsoft_save_sections'] ) && check_admin_referer( 'bdsoft_home_sections_nonce' ) ) {
         $sections = array();
 
@@ -56,7 +51,7 @@ function bdsoft_home_sections_admin_page() {
         }
 
         update_option( 'bdsoft_homepage_sections_data', $sections );
-        echo '<div class="notice notice-success is-dismissible"><p><strong>Homepage Sections সেভ হয়েছে!</strong></p></div>';
+        echo '<div class="notice notice-success is-dismissible"><p><strong>Homepage Sections Save Sucsesfull</strong></p></div>';
     }
 
     $saved_sections = get_option( 'bdsoft_homepage_sections_data', array() );
@@ -64,8 +59,8 @@ function bdsoft_home_sections_admin_page() {
     ?>
 
     <div class="wrap">
-        <h1><span class="dashicons dashicons-layout" style="font-size:28px; margin-right:8px;"></span>Homepage Category Sections</h1>
-        <p>এখান থেকে হোমপেজে কোন কোন ক্যাটাগরি বা সাব-ক্যাটাগরি দেখাবে তা যোগ করুন, এডিট করুন বা সিরিয়াল পরিবর্তন করুন।</p>
+        <h1><span class="dashicons dashicons-layout" style="font-size:28px; margin-right:8px;"></span>Homepage Setting</h1>
+        <p>If You Choice What Are Show On Your Homepage</p>
 
         <form method="post" action="">
             <?php wp_nonce_field( 'bdsoft_home_sections_nonce' ); ?>
@@ -100,7 +95,6 @@ function bdsoft_home_sections_admin_page() {
         </form>
     </div>
 
-    <!-- নতুন রো যোগ করার টেমপ্লেট ও স্ক্রিপ্ট -->
     <script>
     document.addEventListener('DOMContentLoaded', function() {
         const tbody = document.getElementById('bdsoft-sections-body');
@@ -132,7 +126,7 @@ function bdsoft_home_sections_admin_page() {
                 if (rows.length > 1) {
                     e.target.closest('tr').remove();
                 } else {
-                    alert('অন্তত একটি রো থাকতে হবে।');
+                    alert('Minimum One Row Requarid !');
                 }
             }
         });
@@ -141,9 +135,7 @@ function bdsoft_home_sections_admin_page() {
     <?php
 }
 
-/**
- * অ্যাডমিন টেবিলের প্রতিটি রো রেন্ডার হেল্পার
- */
+// Admin Table Helper
 function bdsoft_render_admin_section_row( $index, $row, $categories ) {
     $selected_cat = isset( $row['cat_id'] ) ? (int) $row['cat_id'] : 0;
     $title        = isset( $row['title'] ) ? $row['title'] : '';
@@ -177,9 +169,7 @@ function bdsoft_render_admin_section_row( $index, $row, $categories ) {
     <?php
 }
 
-/**
- * ৩. ফ্রন্টএন্ডে (front-page.php) সেকশনগুলো দেখানোর ফাংশন
- */
+// Front Page Desain
 function bdsoft_render_homepage_menu_sections() {
     $sections = get_option( 'bdsoft_homepage_sections_data', array() );
 

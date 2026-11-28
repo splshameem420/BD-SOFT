@@ -39,7 +39,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 document.addEventListener('DOMContentLoaded', function () {
-    // ইউআরএলের প্রথম সেগমেন্ট বের করা (যেমন: /windows/pcxxx থেকে 'windows' নেবে)
     const pathSegments = window.location.pathname.toLowerCase().split('/').filter(Boolean);
     const currentPlatform = pathSegments[0] || ''; 
 

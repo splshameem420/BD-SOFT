@@ -16,9 +16,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-/**
- * ১. ড্যাশবোর্ডে "ADS SETTING" মেনু
- */
+// Admin Dushboard Setting
 add_action('admin_menu', function () {
     add_menu_page(
         'Ads Settings',
@@ -31,9 +29,7 @@ add_action('admin_menu', function () {
     );
 });
 
-/**
- * প্রতিটা <div> এর জন্য Inline CSS হেল্পার
- */
+// Div Inline Style
 function bdsoft_div_style($type = 'card', $accent = '#1a73e8', $is_locked = false, $bg = '#ffffff')
 {
     if ('card' === $type) {
@@ -62,9 +58,7 @@ function bdsoft_div_style($type = 'card', $accent = '#1a73e8', $is_locked = fals
     return '';
 }
 
-/**
- * Textarea ইনপুট স্টাইল (Inline CSS এর জন্য)
- */
+// Imline Style
 function bdsoft_ta_style($color = '#1a73e8')
 {
     $base = 'width:100%; font-family:monospace; font-size:13px; border-radius:6px; border:1px solid #cbd5e1; padding:9px 11px; background:#ffffff; box-sizing:border-box;';
@@ -73,17 +67,13 @@ function bdsoft_ta_style($color = '#1a73e8')
     return array('style' => $base, 'focus' => $focus, 'blur' => $blur);
 }
 
-/**
- * Non-AdSense নেটওয়ার্কের তালিকা
- */
+// Ads Network Arry List
 function bdsoft_non_adsense_networks()
 {
     return array('adsterra', 'monetag');
 }
 
-/**
- * নির্দিষ্ট স্লটের জন্য বর্তমানে কোন Non-AdSense নেটওয়ার্ক Active তা নির্ণয়
- */
+// Ads Network Selection Function
 function bdsoft_get_active_slot_owner($slot)
 {
     $slot = sanitize_key($slot);
@@ -113,9 +103,7 @@ function bdsoft_get_active_slot_owner($slot)
     return '';
 }
 
-/**
- * Monetag-এর MultiTag বর্তমানে Active আছে কি না চেক করার হেল্পার
- */
+// Maltitag Cheker
 function bdsoft_is_monetag_multitag_active()
 {
     $monetag = get_option('bdsoft_monetag_data', array());
@@ -125,9 +113,7 @@ function bdsoft_is_monetag_multitag_active()
     return ('monetag' === bdsoft_get_active_slot_owner('maltitag'));
 }
 
-/**
- * Non-AdSense স্লটের <div> রেন্ডার হেল্পার (Toggle Switch + পাশে Status Badge + Inline CSS)
- */
+// Div/Slote Section 
 function bdsoft_render_exclusive_slot($net, $slot, $title, $rows, $placeholder, $accent_color, $active_bg = '#ffffff', $shortcode_hint = '')
 {
     $net = sanitize_key($net);
@@ -137,7 +123,6 @@ function bdsoft_render_exclusive_slot($net, $slot, $title, $rows, $placeholder, 
     $owner_net = bdsoft_get_active_slot_owner($slot);
     $is_slot_active = ($net_enabled && $owner_net === $net);
 
-    // Monetag-এর maltitag Active থাকলে Monetag-এর বাকি স্লটগুলো Deactive থাকবে
     if ('monetag' === $net && 'maltitag' !== $slot && bdsoft_is_monetag_multitag_active()) {
         $is_slot_active = false;
     }
@@ -163,7 +148,6 @@ function bdsoft_render_exclusive_slot($net, $slot, $title, $rows, $placeholder, 
                 <?php endif; ?>
             </label>
 
-            <!-- সুইচ এবং ঠিক তার পাশে Status Badge -->
             <div style="display:flex; align-items:center; gap:8px;">
                 <button type="button" role="switch" aria-checked="<?php echo $is_slot_active ? 'true' : 'false'; ?>"
                     class="bdsoft-slot-switch" data-net="<?php echo esc_attr($net); ?>"
@@ -188,9 +172,7 @@ function bdsoft_render_exclusive_slot($net, $slot, $title, $rows, $placeholder, 
     <?php
 }
 
-/**
- * ২. Google AdSense সেকশন (স্বাধীন)
- */
+// Adsense Section
 function bdsoft_adsense_card()
 {
     $data = get_option('bdsoft_adsense_data', array());
@@ -218,9 +200,7 @@ function bdsoft_adsense_card()
     <?php
 }
 
-/**
- * ৩. Adsterra সেকশন
- */
+// Adestra Section
 function bdsoft_adsterra_card()
 {
     $data = get_option('bdsoft_adsterra_data', array());
@@ -261,9 +241,7 @@ function bdsoft_adsterra_card()
     <?php
 }
 
-/**
- * ৪. Monetag সেকশন
- */
+// Monetag Section
 function bdsoft_monetag_card()
 {
     $data = get_option('bdsoft_monetag_data', array());
@@ -320,9 +298,7 @@ function bdsoft_monetag_card()
     <?php
 }
 
-/**
- * ৫. সেভ ও স্টেট সংরক্ষণ
- */
+// Admin Settongs
 function bdsoft_ads_page_html()
 {
     if (!current_user_can('manage_options')) {
@@ -337,7 +313,6 @@ function bdsoft_ads_page_html()
 
     if (isset($_POST['bdsoft_save_ads']) && check_admin_referer('bdsoft_ads_nonce')) {
 
-        // $_POST এর মান অ্যারে কি না নিশ্চিত করা
         $a = (isset($_POST['adsense']) && is_array($_POST['adsense'])) ? $_POST['adsense'] : array();
         $t = (isset($_POST['adsterra']) && is_array($_POST['adsterra'])) ? $_POST['adsterra'] : array();
         $m = (isset($_POST['monetag']) && is_array($_POST['monetag'])) ? $_POST['monetag'] : array();
@@ -374,7 +349,6 @@ function bdsoft_ads_page_html()
             $owners[$sk] = $chosen;
         }
 
-        // Monetag-এর maltitag সক্রিয় থাকলে Monetag-এর বাকি স্লটগুলোর মালিকানা খালি করে Deactive রাখবে
         if (!empty($monetag_data['enabled']) && 'monetag' === ($owners['maltitag'] ?? '')) {
             foreach (array('popunder', 'banner', 'native', 'socialbar', 'smartlink') as $other_sk) {
                 if ('monetag' === ($owners[$other_sk] ?? '')) {
@@ -387,7 +361,7 @@ function bdsoft_ads_page_html()
         update_option('bdsoft_monetag_data', $monetag_data);
         update_option('bdsoft_active_slot_owners', $owners);
 
-        echo '<div class="notice notice-success is-dismissible"><p><strong>সেটিংস সেভ হয়েছে!</strong></p></div>';
+        echo '<div class="notice notice-success is-dismissible"><p><strong>Satting Saved!</strong></p></div>';
     }
     ?>
     <div style="max-width:900px; margin:16px 20px 20px 0; font-family:inherit;">
@@ -463,7 +437,6 @@ function bdsoft_ads_page_html()
                     var netIsOn = isNetEnabled(net);
                     var slotIsOn = (netIsOn && activeNet !== '' && net === activeNet);
 
-                    // Monetag-এর maltitag Active থাকলে Monetag-এর অন্য স্লটগুলো Deactive হবে
                     if (net === 'monetag' && slot !== 'maltitag' && maltitagOn) {
                         slotIsOn = false;
                     }
@@ -521,7 +494,7 @@ function bdsoft_ads_page_html()
                         }
                         setOwnerValue(slot, net);
 
-                        // Monetag-এর maltitag অন করলে Monetag-এর বাকি স্লটগুলো অফ করবে
+                        // Monetag Maltitag Are On Other Slot Auto Off
                         if (net === 'monetag' && slot === 'maltitag') {
                             ['popunder', 'banner', 'native', 'socialbar', 'smartlink'].forEach(function (otherSlot) {
                                 if (getOwnerValue(otherSlot) === 'monetag') {
@@ -530,7 +503,7 @@ function bdsoft_ads_page_html()
                             });
                         }
 
-                        // Monetag-এর maltitag অন থাকা অবস্থায় অন্য কোনো স্লট অন করলে maltitag অফ করবে
+                        // Monetag Maltitag Are On And Other Monetag Slot Are On Maltitag Are Auto Off
                         if (net === 'monetag' && slot !== 'maltitag') {
                             if (getOwnerValue('maltitag') === 'monetag') {
                                 setOwnerValue('maltitag', '');
@@ -552,9 +525,7 @@ function bdsoft_ads_page_html()
     <?php
 }
 
-/**
- * ৬. ফ্রন্টএন্ডে <head> আউটপুট
- */
+// Head Output Section
 add_action('wp_head', function () {
     if (is_admin()) {
         return;
@@ -564,24 +535,24 @@ add_action('wp_head', function () {
     $adsterra = get_option('bdsoft_adsterra_data', array());
     $monetag = get_option('bdsoft_monetag_data', array());
 
-    // ১. Google AdSense Auto Ads / Verification স্বাধীনভাবে চলবে
+    // Adsense Verification
     if (!empty($adsense['enabled']) && !empty(trim($adsense['auto_ads'] ?? ''))) {
         echo "\n" . trim($adsense['auto_ads']) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
     }
 
-    // ২. Monetag Site Verification (শুধু Monetag Enable থাকলে)
+    // Monetag Site Verification
     if (!empty($monetag['enabled']) && !empty(trim($monetag['verification'] ?? ''))) {
-        echo "\n" . trim($monetag['verification']) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        echo "\n" . trim($monetag['verification']) . "\n";
     }
 
-    // ৩. Monetag MultiTag Active থাকলে সেটি চলবে এবং Popunder এড়িয়ে যাবে
+    // Maltitag 
     $multitag_active = bdsoft_is_monetag_multitag_active();
     if ($multitag_active && !empty(trim($monetag['maltitag'] ?? ''))) {
-        echo "\n" . trim($monetag['maltitag']) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        echo "\n" . trim($monetag['maltitag']) . "\n"; 
         return;
     }
 
-    // ৪. Popunder (যে Non-AdSense নেটওয়ার্ক Enable আছে এবং Popunder-এ Active আছে, শুধু সেটি চলবে)
+    // Popupunde with Non Adsense 
     $pop_owner = bdsoft_get_active_slot_owner('popunder');
     if ('adsterra' === $pop_owner && !empty($adsterra['enabled']) && !empty(trim($adsterra['popunder'] ?? ''))) {
         echo "\n" . trim($adsterra['popunder']) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -590,9 +561,7 @@ add_action('wp_head', function () {
     }
 }, 20);
 
-/**
- * ৭. ম্যানুয়াল অ্যাড কল করার PHP ফাংশন ও শর্টকোড
- */
+
 function bdsoft_show_ad($net = 'adsense', $slot = 'manual')
 {
     if (is_admin()) {
@@ -602,7 +571,6 @@ function bdsoft_show_ad($net = 'adsense', $slot = 'manual')
     $net = sanitize_key($net);
     $slot = sanitize_key($slot);
 
-    // Malti Tag ও Popunder আগে থেকেই <head>-এ অটো লোড হয়, তাই এখানে দ্বিতীয়বার প্রিন্ট হবে না
     if ('maltitag' === $slot || 'popunder' === $slot) {
         return;
     }
@@ -626,10 +594,11 @@ function bdsoft_show_ad($net = 'adsense', $slot = 'manual')
 
     $code = isset($data[$slot]) ? trim($data[$slot]) : '';
     if ('' !== $code) {
-        echo "\n" . $code . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        echo "\n" . $code . "\n"; 
     }
 }
 
+// Adsense Manual
 add_shortcode('bdsoft_ad', function ($atts) {
     $atts = shortcode_atts(
         array(
@@ -645,10 +614,7 @@ add_shortcode('bdsoft_ad', function ($atts) {
     return ob_get_clean();
 });
 
-/**
- * ৮. থিমে সরাসরি কল করার কমন ফাংশন ও ডাইনামিক শর্টকোড
- * ব্যবহার: bd_soft_ads('banner'); বা [bd_soft_ads slot="native"]
- */
+// Theme Call Function
 function bd_soft_ads($slot = 'banner', $net = '')
 {
     if (is_admin()) {
@@ -675,6 +641,7 @@ function bd_soft_ads($slot = 'banner', $net = '')
     bdsoft_show_ad($net, $slot);
 }
 
+// Shortcut
 add_shortcode('bd_soft_ads', function ($atts) {
     $atts = shortcode_atts(
         array(

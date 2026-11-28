@@ -11,7 +11,7 @@
 </section>
 
 <script>
-document.getElementById('cleanSearchForm').addEventListener('submit', function(e) {
+document.addEventListener('submit', function(e) {
     e.preventDefault();
     const query = document.getElementById('cleanSearchInput').value.trim();
     if (query) {

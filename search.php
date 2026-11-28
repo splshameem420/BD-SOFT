@@ -14,7 +14,6 @@ $paged        = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
 <div class="search-results-page">
     <div class="container">
         
-        <!-- সার্চ হেডার সেকশন -->
         <div class="search-header-box">
             <h1 class="search-title">
                 Search Results for: <span class="highlight">"<?php echo esc_html( $search_query ); ?>"</span>
@@ -28,11 +27,8 @@ $paged        = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
         </div>
 
         <?php if ( have_posts() ) : ?>
-            
-            <!-- অ্যাপস বা পোস্টের গ্রিড লেআউট -->
             <div class="apps-grid">
                 <?php while ( have_posts() ) : the_post(); 
-                    // যদি আপনার কাস্টম থাম্বনেইল বা মেটা ফিল্ড থাকে (যেমন সাইজ, ভার্সন ইত্যাদি)
                     $app_version = get_post_meta( get_the_ID(), 'app_version', true );
                     $app_size    = get_post_meta( get_the_ID(), 'app_size', true );
                 ?>
@@ -72,7 +68,6 @@ $paged        = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
                 <?php endwhile; ?>
             </div>
 
-            <!-- পেজিনেশন (Pagination) -->
             <div class="site-pagination">
                 <?php
                 echo paginate_links( array(
@@ -84,7 +79,6 @@ $paged        = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
 
         <?php else : ?>
             
-            <!-- যদি কোনো রেজাল্ট না থাকে (Empty State) -->
             <div class="no-search-results">
                 <div class="no-results-icon">
                     <i class="fa-solid fa-face-frown"></i>

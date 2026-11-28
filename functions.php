@@ -62,7 +62,7 @@ require_once get_template_directory() . '/INC/rewrite-rules.php';
 require_once get_template_directory() . '/inc/homepage-sections.php';
 require_once get_template_directory() . '/inc/ads-settings.php';
 require_once get_template_directory() . '/inc/ads-setting-2.php';
-
+require_once get_template_directory() . '/inc/auto-ads-helper.php';
 
 // Remove Category Url Section
 function bd_soft_category_link( $link ) {

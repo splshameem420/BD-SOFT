@@ -8,15 +8,14 @@ document.addEventListener('DOMContentLoaded', function () {
     // ১. অ্যারো বাটনে ক্লিক করলে স্ক্রল হবে
     if (prevBtn && nextBtn) {
         prevBtn.addEventListener('click', () => {
-            track.scrollBy({ left: 220, behavior: 'smooth' }); // RTL এ পজিটিভ ভ্যালু ডান দিকে সরাবে
+            track.scrollBy({ left: 220, behavior: 'smooth' }); 
         });
 
         nextBtn.addEventListener('click', () => {
-            track.scrollBy({ left: -220, behavior: 'smooth' }); // RTL এ নেগেটিভ ভ্যালু বাম দিকে সরাবে
+            track.scrollBy({ left: -220, behavior: 'smooth' });
         });
     }
 
-    // ২. মাউস দিয়ে ড্র্যাগ করে টানাটানি (Drag-to-Scroll)
     let isDown = false;
     let startX;
     let scrollLeft;
@@ -51,7 +50,6 @@ document.addEventListener('DOMContentLoaded', function () {
         track.scrollLeft = scrollLeft - walk;
     });
 
-    // ড্র্যাগ করার সময় লিংকে ভুল ক্লিক রোধ করা
     track.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', (e) => {
             if (isDragged) {
