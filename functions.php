@@ -58,11 +58,23 @@ function bd_soft_assets() {
 add_action( 'wp_enqueue_scripts', 'bd_soft_assets' );
 
 // Include the rewrite rules file
-require_once get_template_directory() . '/inc/rewrite-rules.php';
-require_once get_template_directory() . '/inc/homepage-sections.php';
-require_once get_template_directory() . '/inc/ads-settings.php';
-require_once get_template_directory() . '/inc/ads-setting-2.php';
-require_once get_template_directory() . '/inc/auto-ads-helper.php';
+
+$bd_soft_includes = array(
+    'rewrite-rules.php',
+    'homepage-sections.php',
+    'ads-settings.php',
+    'auto-ads-helper.php',
+    'ads-blocker-checker.php',
+    'visitor-tracker-logic.php',
+    'visitor-gate.php',
+);
+foreach ( $bd_soft_includes as $bd_soft_file ) {
+    $bd_soft_path = get_template_directory() . '/inc/' . $bd_soft_file;
+    if ( file_exists( $bd_soft_path ) ) {
+        require_once $bd_soft_path;
+    }
+}
+unset( $bd_soft_includes, $bd_soft_file );
 
 // Remove Category Url Section
 function bd_soft_category_link( $link ) {
