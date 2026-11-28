@@ -47,7 +47,7 @@ if ( strpos($current_url, 'android') !== false ) {
 }
 ?>
 
-<?php get_template_part( 'TEMPLATE/top-cat-bar', null, array( 'active_os' => $active_os ) ); ?>
+<?php get_template_part( 'template/top-cat-bar', null, array( 'active_os' => $active_os ) ); ?>
 
 <header class="bd-soft-header">
     <div class="header-container">
@@ -117,6 +117,6 @@ if ( strpos($current_url, 'android') !== false ) {
     </div>
 </header>
 
-<?php get_template_part( 'TEMPLATE/sub-head', null, array( 'active_os' => $active_os ) ); ?>
-<?php get_template_part( 'TEMPLATE/search-s' ); ?>
-<?php get_template_part( 'TEMPLATE/drawer-menu' ); ?>
+<?php get_template_part( 'template/sub-head', null, array( 'active_os' => $active_os ) ); ?>
+<?php get_template_part( 'template/search-s' ); ?>
+<?php get_template_part( 'template/drawer-menu' ); ?>

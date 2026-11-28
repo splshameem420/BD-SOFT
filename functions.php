@@ -23,42 +23,42 @@ function bd_soft_assets() {
     wp_enqueue_style( 'bd_soft-main', get_stylesheet_uri() );
 
     // Enqueue Styles
-    wp_enqueue_style( 'bd-soft-header', get_template_directory_uri() . '/ASSETS/css/header.css', array(), null );
+    wp_enqueue_style( 'bd-soft-header', get_template_directory_uri() . '/assets/css/header.css', array(), null );
 
     // Drwaer Menu Stylesheet
-    wp_enqueue_style( 'bd-soft-drawer-menu', get_template_directory_uri() . '/ASSETS/css/drawer-menu.css', array(), null );
+    wp_enqueue_style( 'bd-soft-drawer-menu', get_template_directory_uri() . '/assets/css/drawer-menu.css', array(), null );
 
     // Search Section Stylesheet
-    wp_enqueue_style( 'bd-soft-search', get_template_directory_uri() . '/ASSETS/css/search-s.css', array(), null );
+    wp_enqueue_style( 'bd-soft-search', get_template_directory_uri() . '/assets/css/search-s.css', array(), null );
 
     // Sub Header Stylesheet
-    wp_enqueue_style( 'bd-soft-sub-header', get_template_directory_uri() . '/ASSETS/css/sub-head.css', array(), null );
+    wp_enqueue_style( 'bd-soft-sub-header', get_template_directory_uri() . '/assets/css/sub-head.css', array(), null );
 
     //top-cat-bar Stylesheet
-    wp_enqueue_style( 'bd-soft-top-cat-bar', get_template_directory_uri() . '/ASSETS/css/top-cat-bar.css', array(), null );
+    wp_enqueue_style( 'bd-soft-top-cat-bar', get_template_directory_uri() . '/assets/css/top-cat-bar.css', array(), null );
 
     // Footer Stylesheet
-    wp_enqueue_style( 'bd-soft-footer', get_template_directory_uri() . '/ASSETS/css/footer.css', array(), null );
+    wp_enqueue_style( 'bd-soft-footer', get_template_directory_uri() . '/assets/css/footer.css', array(), null );
 
     // Search Results Page Stylesheet
-    wp_enqueue_style( 'bd-soft-search-results', get_template_directory_uri() . '/ASSETS/css/search.css', array(), null );
+    wp_enqueue_style( 'bd-soft-search-results', get_template_directory_uri() . '/assets/css/search.css', array(), null );
 
     // Front Page Stylesheet
-    wp_enqueue_style( 'bd-soft-front-page', get_template_directory_uri() . '/ASSETS/css/front-page.css', array(), null );
+    wp_enqueue_style( 'bd-soft-front-page', get_template_directory_uri() . '/assets/css/front-page.css', array(), null );
 
     // Header Scripts 
-    wp_enqueue_script( 'bd_soft-header-script', get_template_directory_uri() . '/ASSETS/js/header.js', array(), null, true );
+    wp_enqueue_script( 'bd_soft-header-script', get_template_directory_uri() . '/assets/js/header.js', array(), null, true );
 
     // top-cat-bar Scripts
-    wp_enqueue_script( 'bd_soft-top-cat-bar-script', get_template_directory_uri() . '/ASSETS/js/top-cat-bar.js', array(), null, true );
+    wp_enqueue_script( 'bd_soft-top-cat-bar-script', get_template_directory_uri() . '/assets/js/top-cat-bar.js', array(), null, true );
 
     // Footer Scripts
-    wp_enqueue_script( 'bd_soft-footer-script', get_template_directory_uri() . '/ASSETS/js/footer.js', array(), null, true );
+    wp_enqueue_script( 'bd_soft-footer-script', get_template_directory_uri() . '/assets/js/footer.js', array(), null, true );
 }
 add_action( 'wp_enqueue_scripts', 'bd_soft_assets' );
 
 // Include the rewrite rules file
-require_once get_template_directory() . '/INC/rewrite-rules.php';
+require_once get_template_directory() . '/inc/rewrite-rules.php';
 require_once get_template_directory() . '/inc/homepage-sections.php';
 require_once get_template_directory() . '/inc/ads-settings.php';
 require_once get_template_directory() . '/inc/ads-setting-2.php';
